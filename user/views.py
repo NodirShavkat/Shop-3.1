@@ -7,18 +7,21 @@ from .models import CustomUser
 
 
 def login_page(request):
+    print("login_page run")
     if request.method == "POST":
+        print("POST method")
         form = LoginForm(request.POST)
         if form.is_valid():
+            print("Form is valid")
             cd = form.cleaned_data 
-            phone = cd['phone_number']
-            email = cd['email']
+            phone_number = cd['phone_number']
+            # email = cd['email']
             password = cd['password']
             
             user = authenticate(
                 request=request,
-                phone_number = phone,
-                email = email,
+                phone_number = phone_number,
+                # email = email,
                 password = password
             )
             
@@ -34,7 +37,8 @@ def login_page(request):
                     messages.ERROR,
                     'Username or password is wrong'
                 )
-                
+        else:
+            print("Form is not valid")
             
     else:
         form = LoginForm()
@@ -50,6 +54,7 @@ def logout_page(request):
         logout(request)
         return redirect('app:index')
     
+
 def register_view(request):
     form = RegisterForm()
 
@@ -63,7 +68,7 @@ def register_view(request):
                 phone_number = phone,
                 password = password
             )
-            login(request, user)
-            return redirect('home')
+            # login(request, user)
+            return redirect('app:index')
     return render(request, "user/register.html", {"form": form})
     

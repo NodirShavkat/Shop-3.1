@@ -105,13 +105,13 @@
                       <div class="col-auto">
                         <h3>Login</h3>
                       </div>
-                      <div class="col-auto fs--1 text-600"><span class="mb-0 fw-semi-bold">New User?</span> <span><a href="../../../pages/authentication/split/register.html">Create account</a></span></div>
+                      <div class="col-auto fs--1 text-600"><span class="mb-0 fw-semi-bold">New User?</span> <span><a href="{% url 'user:register' %}">Create account</a></span></div>
                     </div>
                     <form method="post" action="{% url 'user:login_page' %}">
                         {% csrf_token %}
                       <div class="mb-3">
                         <label class="form-label" for="split-login-email">Phone number</label>
-                        <input class="form-control" name="phone_number" id="split-login-email" type="email" />
+                        <input class="form-control" name="phone_number" id="split-login-email" type="tel" />
                       </div>
                       <div class="mb-3">
                         <div class="d-flex justify-content-between">

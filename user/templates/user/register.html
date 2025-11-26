@@ -1,0 +1,14 @@
+<form method="POST">
+    {% csrf_token %}
+    
+    <label>Telefon raqam:</label>
+    {{ form.phone_number }}
+
+    <label>Parol:</label>
+    {{ form.password }}
+
+    <label>Parolni tasdiqlang:</label>
+    {{ form.password2 }}
+
+    <button type="submit">Ro'yxatdan o'tish</button>
+</form>
