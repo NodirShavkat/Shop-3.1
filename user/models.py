@@ -7,17 +7,14 @@ from .managers import CustomUserManager
 
 class CustomUser(AbstractUser):
     username = None
-    email = models.EmailField(unique=True)
+    phone_number = models.CharField(max_length=20, unique=True)
+    email = models.EmailField(blank=True, null=True)
     
-    USERNAME_FIELD = 'email'
+    USERNAME_FIELD = 'phone_number'
     REQUIRED_FIELDS = []
     
     objects = CustomUserManager()
     
     def __str__(self):
-        return self.email
+        return self.phone_number
 
-    
-
-    
-    

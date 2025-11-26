@@ -189,3 +189,8 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 
 AUTH_USER_MODEL = 'user.CustomUser'
+
+AUTHENTICATION_BACKENDS = [
+    'user.backends.PhoneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
