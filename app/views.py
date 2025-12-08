@@ -84,7 +84,7 @@ def create_product(request):
     context = {
         'form':form
     }
-    return render(request,'app/create.html',context)
+    return render(request, 'app/create.html', context)
 
 
 def delete_product(request,pk):
@@ -110,7 +110,7 @@ def update_product(request,pk):
         
     context = {
         'form':form,
-        'product':product
+        'product':product,
     }
     return render(request,'app/update.html',context)
 

@@ -111,7 +111,7 @@
                         {% csrf_token %}
                       <div class="mb-3">
                         <label class="form-label" for="split-login-email">Phone number</label>
-                        <input class="form-control" name="phone_number" id="split-login-email" type="tel" />
+                        <input class="form-control" name="phone_number" id="split-login-email" type="tel" pattern="^\+998\d{9}$" required/> 
                       </div>
                       <div class="mb-3">
                         <div class="d-flex justify-content-between">

@@ -35,7 +35,7 @@ class Product(BaseModel):
     discount = models.PositiveSmallIntegerField(default=0)
     category = models.ForeignKey(Category,on_delete=models.SET_NULL,
                                  related_name='products',
-                                 null=True,blank=True)   
+                                 null=True, blank=True)   
     my_order = models.PositiveIntegerField(
         default=0,
         blank=False,

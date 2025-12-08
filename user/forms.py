@@ -1,10 +1,20 @@
 from django import forms
 from .models import CustomUser
+import re
 
 class LoginForm(forms.Form):
     phone_number = forms.CharField(label="Telefon raqam")
-    # email = forms.EmailField()
     password = forms.CharField(widget=forms.PasswordInput)
+    
+    def clean_phone_number(self):
+        phone = self.cleaned_data['phone_number']
+        pattern = r'^\+998\d{9}$' 
+
+        if not re.match(pattern, phone):
+            raise forms.ValidationError("Please enter the correct phone number!")
+        
+        return phone
+
 
 class RegisterForm(forms.ModelForm):
     password = forms.CharField(widget=forms.PasswordInput)
